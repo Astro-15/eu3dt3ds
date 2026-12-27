@@ -6,17 +6,29 @@ html, body {
 }
  
 body {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  padding-top: 12px;
-  background-color: #666666;
+  cursor: url('https://raw.githubusercontent.com/Astro-15/astro-15.github.io/main/assets/cursor/astro.cur') 0 0, auto; 
+  min-height: 100vh;
+  background: #666666;
+  margin: 0;
   font-family: "Quicksand", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings:
-    "wdth" 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden; 
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 24px;
+  box-shadow: 0 0px 40px #999999;
+  padding: 16px 36px 36px 36px;
+  max-width: 420px;
+  text-align: center;
+  margin: 32px;
+  backdrop-filter: blur(1px);
+  border: 5px solid #888888;
 }
 
 main {
@@ -25,8 +37,32 @@ main {
   text-align: start;
 }
 
-h1, h2, h3, h4, p, small, li {
+h1 {
+  font-family: "Quicksand", sans-serif;
+  font-size: 2.3rem;
   color: #F0F8FF;
+  margin-bottom: 0.3em;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px #F0F8FF;
+  animation: fadeInDown 1s cubic-bezier(.77,0,.18,1.01);
+}
+
+h2, h3, h4 {
+  font-family: "Quicksand", sans-serif;
+  color: #F0F8FF;
+  margin: 0.3em 0;
+  text-shadow: 0 2px 12px #F0F8FF;
+  animation: fadeInDown 1s cubic-bezier(.77,0,.18,1.01);
+}
+
+p {
+  font-family: "Quicksand", sans-serif;
+  font-size: 1.25rem;
+  color: #F0F8FF;
+  margin-top: 0em;
+  margin-bottom: 1.5em;
+  text-shadow: 0 2px 12px #F0F8FF;
+  animation: fadeInDown 1s cubic-bezier(.77,0,.18,1.01);
 }
 
 a {
@@ -44,7 +80,7 @@ a:hover {
   position: fixed !important;
   bottom: 0px !important;
   right: 0px !important;
-  width: 200px !important;  
+  width: 150px !important;  
   height: auto !important;  
   z-index: 1000 !important;
   pointer-events: none !important; 
@@ -58,22 +94,6 @@ a:hover {
     bottom: calc(5px + env(safe-area-inset-bottom)) !important;
     right: calc(5px + env(safe-area-inset-right)) !important;
   }
-}
-
-.gradient-outline {
-  position: relative;
-  color: #F0F8FF; 
-}
-
-.gradient-outline::before {
-  content: attr(data-text); 
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 1;
-  background: #444444; 
-  -webkit-background-clip: text;
-  -webkit-text-stroke: 5px transparent; 
 }
 
 .divider {
